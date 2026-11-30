@@ -4,3 +4,6 @@ temp.ipynb
 
 # 테스트 파일
 test.ipynb
+
+# Environments
+.venv/
