@@ -7,3 +7,6 @@ test.ipynb
 
 # Environments
 .venv/
+
+# configs
+configs/
