@@ -8,5 +8,9 @@ test.ipynb
 # Environments
 .venv/
 
-# configs
-configs/
+# env
+.env
+access_token.json
+
+# vscode
+.vscode/
