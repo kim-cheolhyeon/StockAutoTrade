@@ -1,5 +1,20 @@
 # StockAutoTrade
-주식 자동 매매 프로젝트
+수익 창출을 목표로 다양한 AI 및 통계적 방법론을 적용·검증하며, 연구개발 역량을 축적하는 자동매매 시스템 개발 프로젝트.
+
+## 프로젝트 구조
+```
+StockAutoTrade/
+├── kis/
+│   ├── __init__.py
+│   ├── config.py          # AppConfig
+│   ├── auth.py            # AccessToken
+│   └── client.py          # HTTP 통신 관리
+├── main.py                # 프로그램 실행 진입점
+├── .env                   # 환경 변수
+├── .gitignore             # Git 추적 제외 설정
+├── access_token.json      # 접근 토큰 저장
+└── README.md              # 프로젝트 설명
+```
 
 ## 커밋 규칙
 
