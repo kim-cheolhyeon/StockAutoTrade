@@ -1,8 +1,6 @@
-# 임시 파일
+# 임시 파일 및 작동 테스트 파일
 temp.py
 temp.ipynb
-
-# 테스트 파일
 test.ipynb
 
 # Environments
@@ -14,3 +12,6 @@ access_token.json
 
 # vscode
 .vscode/
+
+# python 
+*/__pycache__/
