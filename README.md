@@ -1,6 +1,10 @@
 # StockAutoTrade
 수익 창출을 목표로 다양한 AI 및 통계적 방법론을 적용·검증하며, 연구개발 역량을 축적하는 자동매매 시스템 개발 프로젝트.
 
+## 관련 링크
+- [한국투자증권 Open API 개발자센터](https://apiportal.koreainvestment.com/intro)
+- [StockAutoTrade GitHub 저장소](https://github.com/kim-cheolhyeon/StockAutoTrade)
+
 ## 프로젝트 구조
 ```
 StockAutoTrade/
