@@ -1,13 +1,8 @@
-import os
-from pathlib import Path
-
-from dataclasses import dataclass
-
-from typing import Self
-
-from datetime import timedelta, datetime
-
 import json
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Self
 
 import requests
 
@@ -16,7 +11,29 @@ from .config import AppConfig
 @dataclass
 class AccessToken:
     """
-    한국투자증권 API 접근 토큰을 관리.
+    한국투자증권 API 접근 토큰을 관리하는 클래스.
+
+    Attributes
+    ----------
+    access_token: str
+        발급 받은 엑세스 토큰
+    expire_at: str
+        토큰의 만료 시간
+    token_type: str
+        토큰 타입
+
+    Methods
+    -------
+    request(appconfig)
+        API에 새로운 접근 토큰의 발급을 요청한다.
+    load()
+        저장된 접근 토큰 정보를 파일에서 불러온다.
+    save()
+        접근 토큰 정보를 파일에 저장한다.
+    is_valid()
+        접근 토큰의 유효성을 검사한다.
+    get(appconfig)
+        유효한 접근 토큰을 반환하며, 필요한 경우 재발급 및 저장한다.
     """
     access_token: str
     expire_at: str
@@ -130,7 +147,10 @@ class AccessToken:
     @classmethod
     def get(cls, appconfig:AppConfig) -> Self:
         """
+        유효한 접근 토큰을 반환한다.
 
+        저장된 접근 토큰이 유효하면 기존 토큰을 반환하고,
+        유효하지 않으면 새로운 토큰을 발급받아 저장한 후 반환한다.
 
         Parameters
         ----------
@@ -140,12 +160,14 @@ class AccessToken:
         Returns
         -------
         Self
-
+            유효한 접근 토큰 정보를 담은 AccessToken 객체
 
         Raises
         ------
         RuntimeError
             저장된 토큰이 유효하지 않고, 발급도 실패한 경우
+        requests.exceptions.RequestException
+        접근 토큰 발급을 위한 HTTP 요청이 실패한 경우.
         """
         token = cls.load()
 
