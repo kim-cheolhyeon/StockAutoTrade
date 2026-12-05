@@ -13,8 +13,8 @@ class KISClient:
         API 접속에 필요한 정보를 불러오고 관리하는 AppConfig 객체
     token: AccessToken
         API 접근 토큰을 관리하는 AccessToken 객체
-    BASE_URL: str
-        한국투자증권 실전투자 API의 기본 URL
+    timeout: float
+        get(), post()에서 사용할 연결 및 응답 읽기 대기 시간 제한(초). 기본 10초
 
     Methods
     -------
@@ -27,9 +27,10 @@ class KISClient:
     post(path, tr_id, body=None, extra=None, timeout=10)
         HTTP POST 요청을 전송하고 응답 데이터를 반환한다.
     """
-    def __init__(self, config: AppConfig):
+    def __init__(self, config: AppConfig, timeout:float = 10):
         self.config = config
         self.token = AccessToken.get(appconfig=self.config)
+        self.timeout = timeout
 
     def _headers(
             self, 
@@ -112,7 +113,6 @@ class KISClient:
         tr_id: str,
         headers_extra: dict | None = None,
         params: dict | None = None,
-        timeout:float = 10
     ) -> dict:
         """
         HTTP GET 요청을 전송하고 응답 데이터를 반환한다.
@@ -127,8 +127,6 @@ class KISClient:
             헤더에 추가하거나 덮어쓸 헤더 정보. 기본값은 None.
         params: dict[str, str] or None, optional
             URL에 전달할 쿼리 파라미터. 기본값은 None.
-        timeout: float, optional
-            연결 및 응답 읽기 대기 시간 제한(초). 기본값은 10
 
         Returns
         -------
@@ -147,7 +145,7 @@ class KISClient:
             url = self.config.base_url + path,
             headers = self._headers(tr_id=tr_id, extra=headers_extra),
             params = params,
-            timeout=timeout,
+            timeout=self.timeout,
         )
 
         return self._handle_response(response)
@@ -158,7 +156,6 @@ class KISClient:
         tr_id: str,
         headers_extra: dict | None = None,
         body: dict | None = None,
-        timeout:float = 10
     ) -> dict:
         """
         HTTP POST 요청을 전송하고 응답 데이터를 반환한다.
@@ -173,8 +170,6 @@ class KISClient:
             JSON 형식으로 전송할 요청 본문. 기본값은 None.
         headers_extra : dict[str, str] or None, optional
             기본 헤더에 추가하거나 기존 값을 덮어쓸 헤더 정보. 기본값은 None.
-        timeout : float, optional
-            연결 및 응답 읽기 대기 시간 제한(초). 기본값은 10.
 
         Returns
         -------
@@ -193,7 +188,7 @@ class KISClient:
             url = self.config.base_url + path,
             headers = self._headers(tr_id=tr_id, extra=headers_extra),
             json = body,
-            timeout=timeout,
+            timeout=self.timeout,
         )
 
         return self._handle_response(response)
