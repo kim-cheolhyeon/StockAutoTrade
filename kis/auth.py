@@ -60,7 +60,7 @@ class AccessToken:
         https://apiportal.koreainvestment.com/apiservice-apiservice?/oauth2/tokenP
 
         """
-        URL = appconfig.BASE_URL + "/oauth2/tokenP"
+        URL = appconfig.base_url + "/oauth2/tokenP"
 
         body = {
             "grant_type": "client_credentials",

@@ -20,14 +20,13 @@ class AppConfig:
         한국투자증권 API 애플리케이션 시크릿 키
     custtype: str
         고객 유형 (P: 개인, B: 법인)
-    BASE_URL: str
+    base_url: str
         한국투자증권 실전투자 API의 기본 URL
     """
     appkey: str
     appsecret: str
     custtype: str
-
-    BASE_URL =  "https://openapi.koreainvestment.com:9443"
+    base_url: str
 
     @classmethod
     def from_env(cls) -> Self:
@@ -36,8 +35,14 @@ class AppConfig:
         appkey = os.getenv("APPKEY")
         appsecret = os.getenv("APPSECRET")
         custtype = os.getenv("CUSTTYPE")
+        base_url = os.getenv("BASEURL")
 
-        if not appkey or not appsecret or not custtype:
-            raise ValueError(".env에 APPKEY, APPSECRET, CUSTTYPE를 설정해 주세요.")
+        if not appkey or not appsecret or not custtype or not base_url:
+            raise ValueError(".env에 APPKEY, APPSECRET, CUSTTYPE, BASEURL를 설정해 주세요.")
 
-        return cls(appkey=appkey, appsecret=appsecret, custtype=custtype)
+        return cls(
+            appkey=appkey, 
+            appsecret=appsecret, 
+            custtype=custtype,
+            base_url=base_url,
+        )
