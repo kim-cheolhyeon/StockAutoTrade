@@ -90,18 +90,24 @@ class KISClient:
         Raises
         ------
         requests.exceptions.HTTPError
+            응답 데이터를 JSON으로 역직렬화할 수 없고,
             HTTP 응답 상태 코드가 4xx 또는 5xx인 경우.
         requests.exceptions.JSONDecodeError
-            응답 데이터를 JSON으로 역직렬화할 수 없는 경우.
+            HTTP 상태 검사를 통과했으나 응답 데이터를
+            JSON으로 역직렬화할 수 없는 경우.
         RuntimeError
+            JSON 역직렬화에 성공했으나 HTTP 상태 검사를 통과하지 못하거나,
             API 응답의 결과 코드(rt_cd)가 "0"이 아닌 경우.
         """
-        response.raise_for_status()
+        try:
+            data = response.json()
+        except requests.exceptions.JSONDecodeError:
+            response.raise_for_status()
+            raise
 
-        data = response.json()
-
-        if data.get("rt_cd") != "0":
+        if not response.ok or data.get("rt_cd") != "0":
             raise RuntimeError(
+                f'HTTP {response.status_code} | '
                 f'{data.get("msg_cd")}: {data.get("msg1")}'
             )
 
