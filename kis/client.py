@@ -1,5 +1,5 @@
 import requests
-
+import time
 from .config import AppConfig
 from .auth import AccessToken
 
@@ -55,6 +55,7 @@ class KISClient:
             인증 정보, 거래 ID 및 추가 헤더 정보를 포함한
             API 요청용 헤더.
         """
+        time.sleep(0.1)
 
         if not self.token.is_valid():
             print("토큰이 유효하지 않습니다. 재발급을 시도합니다.")
