@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date
 
 from .interval import Interval
 
@@ -29,7 +29,7 @@ class Candle:
 
     """
     symbol: str
-    start_time: datetime
+    start_time: date
     interval: Interval
     open: int
     high: int
