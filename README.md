@@ -12,7 +12,8 @@ StockAutoTrade/
 │   ├── __init__.py
 │   ├── config.py          # AppConfig
 │   ├── auth.py            # AccessToken
-│   └── client.py          # HTTP 통신 관리
+│   ├── client.py          # HTTP 통신 관리
+│   └── prices.py          # 가격 조회
 ├── main.py                # 프로그램 실행 진입점
 ├── .env                   # 환경 변수
 ├── .gitignore             # Git 추적 제외 설정
