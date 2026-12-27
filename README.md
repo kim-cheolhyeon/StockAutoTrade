@@ -8,21 +8,27 @@
 ## 프로젝트 구조
 ```
 StockAutoTrade/
-├── kis/
+├── kis/                    # 한국투자증권 Open API
 │   ├── __init__.py
-│   ├── config.py          # AppConfig
-│   ├── auth.py            # AccessToken
-│   ├── client.py          # HTTP 통신 관리
-│   └── prices.py          # 가격 조회
-├── models/                
+│   ├── config.py           # API 환경 설정
+│   ├── auth.py             # 접근 토큰 발급 및 관리
+│   ├── client.py           # HTTP 요청 및 응답 처리
+│   └── prices.py           # 주가 데이터 조회
+├── models/                 # 공통 데이터 모델 및 타입
 │   ├── __init__.py
-│   ├── candle.py          # 캔들 데이터 클래스
-│   └── interval.py        # 캔들의 시간 간격
-├── main.py                # 프로그램 실행 진입점
-├── .env                   # 환경 변수
-├── .gitignore             # Git 추적 제외 설정
-├── access_token.json      # 접근 토큰 저장
-└── README.md              # 프로젝트 설명
+│   ├── candle.py           # Candle, Candles
+│   └── interval.py         # Interval
+├── storage/                # 데이터 저장 및 조회
+│   ├── __init__.py
+│   └── storage.py          # CSVCandleStorage
+├── data/                   # 수집 데이터
+│   └── candles/            # 캔들 데이터 저장 경로
+├── main.py                 # 프로그램 실행 진입점
+├── test.ipynb              # 기능 개발 및 테스트
+├── .env                    # 환경 변수
+├── .gitignore              # Git 추적 제외 설정
+├── access_token.json       # 접근 토큰 저장
+└── README.md               # 프로젝트 설명
 ```
 
 ## 커밋 규칙
