@@ -14,6 +14,10 @@ StockAutoTrade/
 │   ├── auth.py            # AccessToken
 │   ├── client.py          # HTTP 통신 관리
 │   └── prices.py          # 가격 조회
+├── models/                
+│   ├── __init__.py
+│   ├── candle.py          # 캔들 데이터 클래스
+│   └── interval.py        # 캔들의 시간 간격
 ├── main.py                # 프로그램 실행 진입점
 ├── .env                   # 환경 변수
 ├── .gitignore             # Git 추적 제외 설정

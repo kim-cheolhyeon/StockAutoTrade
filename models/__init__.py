@@ -1,2 +1,2 @@
 from .interval import Interval
-from .candle import Candle
+from .candle import Candle, Candles

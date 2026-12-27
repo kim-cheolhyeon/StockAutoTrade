@@ -2,7 +2,7 @@ from typing import Literal
 from datetime import date, datetime, timedelta
 
 from .client import KISClient
-from models import Candle, Interval
+from models import Interval, Candle, Candles
 
 class DomesticStockPeriodPrice:
     """
@@ -31,8 +31,7 @@ class DomesticStockPeriodPrice:
         API에서 반환한 영업 일자를 캔들의 시작 일자로 변환한다.
     _parse_response(data, symbol, interval)
         API 응답 데이터를 Candle 객체의 리스트로 변환한다.
-    _fetch_candles(symbol, interval, start_date, end_date,
-                market_code="UN", adjusted=True)
+    _fetch_candles(symbol, interval, start_date, end_date, market_code="UN", adjusted=True)
         페이지네이션을 수행하여 지정된 기간의 시세 데이터를 조회한다.
     daily(symbol, start_date, end_date, market_code="UN", adjusted=True)
         지정된 기간의 일봉 데이터를 조회한다.
@@ -212,10 +211,7 @@ class DomesticStockPeriodPrice:
         """
         candles =  [
             Candle(
-                symbol = symbol,
                 start_time = self._parse_start_date(str_date=item['stck_bsop_date'], interval=interval),
-
-                interval = interval,
                 open = int(item['stck_oprc']),
                 high = int(item['stck_hgpr']),
                 low = int(item['stck_lwpr']),
@@ -235,7 +231,7 @@ class DomesticStockPeriodPrice:
             end_date: date,
             market_code: Literal['J', 'NX', 'UN'] = "UN",
             adjusted: bool = True
-    )->list[Candle]:
+    )->Candles:
         """
         조회 종료 일자를 기준으로 과거 방향으로 API 요청을 반복하여 전체 기간의 시세 데이터를 조회한다.
 
@@ -263,7 +259,7 @@ class DomesticStockPeriodPrice:
 
         Returns
         -------
-        list[Candle]
+        Candles
             지정된 기간에 대해 조회된 Candle 객체의 리스트. start_time을 기준으로 오름차순 정렬되어 있으며, 조회된 시세 데이터가 없는 경우 빈 리스트를 반환한다.
 
         Raises
@@ -296,7 +292,16 @@ class DomesticStockPeriodPrice:
             end_date = parsed_data[0].start_time - timedelta(days=1)
 
             candles = parsed_data + candles
-        return candles
+
+
+        return Candles(
+            interval = interval,
+            symbol = symbol,
+            market_code = market_code,
+            adjusted = adjusted,
+            candles = candles
+        )
+
 
     def daily(
             self,
@@ -305,7 +310,7 @@ class DomesticStockPeriodPrice:
             end_date: date,
             market_code: Literal['J', 'NX', 'UN'] = "UN",
             adjusted: bool = True
-    ) -> list[Candle]:
+    ) -> Candles:
         """
         지정된 기간의 국내주식 일봉 데이터를 조회한다.
 
@@ -324,7 +329,7 @@ class DomesticStockPeriodPrice:
 
         Returns
         -------
-        list[Candle]
+        Candles
             시작 일자를 기준으로 오름차순 정렬된 일봉 데이터. 조회된 시세 데이터가 없는 경우 빈 리스트를 반환한다.
         """
         return self._fetch_candles(
@@ -343,7 +348,7 @@ class DomesticStockPeriodPrice:
             end_date: date,
             market_code: Literal['J', 'NX', 'UN'] = "UN",
             adjusted: bool = True
-    ) -> list[Candle]:
+    ) -> Candles:
         """
         지정된 기간의 국내주식 주봉 데이터를 조회한다.
 
@@ -362,7 +367,7 @@ class DomesticStockPeriodPrice:
 
         Returns
         -------
-        list[Candle]
+        Candles
             시작 일자를 기준으로 오름차순 정렬된 주봉 데이터. 조회된 시세 데이터가 없는 경우 빈 리스트를 반환한다.
         """
         return self._fetch_candles(
@@ -381,7 +386,7 @@ class DomesticStockPeriodPrice:
             end_date: date,
             market_code: Literal['J', 'NX', 'UN'] = "UN",
             adjusted: bool = True
-    ) -> list[Candle]:
+    ) -> Candles:
         """
         지정된 기간의 국내주식 월봉 데이터를 조회한다.
 
@@ -400,7 +405,7 @@ class DomesticStockPeriodPrice:
 
         Returns
         -------
-        list[Candle]
+        Candles
             시작 일자를 기준으로 오름차순 정렬된 월봉 데이터. 각 캔들의 시작 일자는 해당 월의 첫 번째 일자이며, 조회된 시세 데이터가 없는 경우 빈 리스트를 반환한다.
         """
         return self._fetch_candles(
@@ -419,7 +424,7 @@ class DomesticStockPeriodPrice:
             end_date: date,
             market_code: Literal['J', 'NX', 'UN'] = "UN",
             adjusted: bool = True
-    ) -> list[Candle]:
+    ) -> Candles:
         """
         지정된 기간의 국내주식 연봉 데이터를 조회한다.
 
@@ -438,7 +443,7 @@ class DomesticStockPeriodPrice:
 
         Returns
         -------
-        list[Candle]
+        Candles
             시작 일자를 기준으로 오름차순 정렬된 연봉 데이터. 각 캔들의 시작 일자는 해당 연도의 첫 번째 일자이며, 조회된 시세 데이터가 없는 경우 빈 리스트를 반환한다.
         """
 
