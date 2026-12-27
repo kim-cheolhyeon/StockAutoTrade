@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import date
+from typing import Literal
 
 from .interval import Interval
 
@@ -53,6 +54,6 @@ class Candles:
     """
     interval: Interval
     symbol: str
-    market_code: str
+    market_code: Literal['J', 'NX', 'UN']
     adjusted: bool
     candles: list[Candle]
