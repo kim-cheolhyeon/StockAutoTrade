@@ -24,23 +24,15 @@ class DomesticStockPeriodPrice:
 
     Methods
     -------
-    request(symbol, start_date, end_date, market_code="UN",
-            interval=Interval.DAILY, adjusted=True)
+    request(symbol, start_date, end_date, market_code="UN", interval=Interval.DAILY, adjusted=True)
         국내주식 기간별 시세를 단일 요청으로 조회한다.
     _parse_start_date(str_date, interval)
         API에서 반환한 영업 일자를 캔들의 시작 일자로 변환한다.
     _parse_response(data, symbol, interval)
         API 응답 데이터를 Candle 객체의 리스트로 변환한다.
-    _fetch_candles(symbol, interval, start_date, end_date, market_code="UN", adjusted=True)
+    fetch(symbol, interval, start_date, end_date, market_code="UN", adjusted=True)
         페이지네이션을 수행하여 지정된 기간의 시세 데이터를 조회한다.
-    daily(symbol, start_date, end_date, market_code="UN", adjusted=True)
-        지정된 기간의 일봉 데이터를 조회한다.
-    weekly(symbol, start_date, end_date, market_code="UN", adjusted=True)
-        지정된 기간의 주봉 데이터를 조회한다.
-    monthly(symbol, start_date, end_date, market_code="UN", adjusted=True)
-        지정된 기간의 월봉 데이터를 조회한다.
-    yearly(symbol, start_date, end_date, market_code="UN", adjusted=True)
-        지정된 기간의 연봉 데이터를 조회한다.
+
     """
     PATH = '/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice'
     TR_ID = 'FHKST03010100'
@@ -174,7 +166,6 @@ class DomesticStockPeriodPrice:
     
     def _parse_response(
             self, data: dict,
-            symbol: str,
             interval: Interval,
     ) -> list[Candle]:
         """
@@ -192,8 +183,6 @@ class DomesticStockPeriodPrice:
             - stck_lwpr: 저가
             - stck_clpr: 종가
             - acml_vol: 누적 거래량
-        symbol : str
-            조회한 주식 종목 코드.
         interval : Interval
             캔들의 시간 간격.
 
@@ -284,7 +273,7 @@ class DomesticStockPeriodPrice:
                 adjusted=adjusted
             )
 
-            parsed_data = self._parse_response(data=data, symbol=symbol, interval=interval)
+            parsed_data = self._parse_response(data=data, interval=interval)
 
             if not parsed_data:
                 break
